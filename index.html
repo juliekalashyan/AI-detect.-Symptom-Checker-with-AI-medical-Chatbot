@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI DETECT — AI Medical Symptom Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ==================== AUTH SCREEN ==================== -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>AI <span>DETECT</span></h1>
+                <p>AI-Powered Medical Symptom Checker</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email address" required autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Create one</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <h2>Create Account</h2>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="registerName" placeholder="Full name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="registerEmail" placeholder="Email address" required autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerPassword" placeholder="Password" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Sign in</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="mainApp" class="main-app hidden">
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>AI <strong>DETECT</strong></span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="nav-link" data-page="checker"><i class="fas fa-stethoscope"></i> Symptom Checker</a></li>
+                <li><a href="#" class="nav-link" data-page="chatbot"><i class="fas fa-robot"></i> AI Chatbot</a></li>
+                <li><a href="#" class="nav-link" data-page="dashboard"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            </ul>
+            <div class="nav-user">
+                <span id="navUserName"></span>
+                <button class="btn btn-outline btn-sm" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <section id="homePage" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-shield-alt"></i> AI-Powered Health Analysis
+                    </div>
+                    <h1>Your Health, <span class="text-red">Intelligently</span> Analyzed</h1>
+                    <p>AI DETECT uses advanced symptom analysis to help you understand your health better. Get instant insights, chat with our AI assistant, and track your health over time.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="navigateTo('checker')">
+                            <i class="fas fa-stethoscope"></i> Check Symptoms
+                        </button>
+                        <button class="btn btn-outline btn-lg" onclick="navigateTo('chatbot')">
+                            <i class="fas fa-robot"></i> Talk to AI
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-icon-grid">
+                        <div class="hero-float-icon"><i class="fas fa-heartbeat"></i></div>
+                        <div class="hero-float-icon"><i class="fas fa-brain"></i></div>
+                        <div class="hero-float-icon"><i class="fas fa-lungs"></i></div>
+                        <div class="hero-float-icon"><i class="fas fa-dna"></i></div>
+                        <div class="hero-float-icon center-icon"><i class="fas fa-user-md"></i></div>
+                        <div class="hero-float-icon"><i class="fas fa-pills"></i></div>
+                        <div class="hero-float-icon"><i class="fas fa-notes-medical"></i></div>
+                        <div class="hero-float-icon"><i class="fas fa-microscope"></i></div>
+                        <div class="hero-float-icon"><i class="fas fa-syringe"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="container">
+                <div class="section-header">
+                    <h2>How AI DETECT Works</h2>
+                    <p>Three simple steps to better understand your health</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-hand-pointer"></i></div>
+                        <h3>Select Symptoms</h3>
+                        <p>Choose from a comprehensive list of common symptoms you're experiencing.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-cogs"></i></div>
+                        <h3>AI Analysis</h3>
+                        <p>Our intelligent algorithm analyzes symptom combinations to identify potential conditions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-file-medical-alt"></i></div>
+                        <h3>Get Results</h3>
+                        <p>Receive detailed insights with possible conditions and recommended next steps.</p>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-number">24+</div>
+                        <div class="stat-label">Symptoms Tracked</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Conditions Detected</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">AI Availability</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Private &amp; Secure</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="container">
+                <div class="disclaimer">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p><strong>Medical Disclaimer:</strong> AI DETECT provides informational suggestions only and is not a real medical diagnosis. Always consult a healthcare professional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SYMPTOM CHECKER PAGE ==================== -->
+        <section id="checkerPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-stethoscope"></i> Symptom Checker</h1>
+                    <p>Select the symptoms you are currently experiencing</p>
+                </div>
+
+                <div class="checker-layout">
+                    <div class="symptoms-panel">
+                        <h3><i class="fas fa-list-ul"></i> Select Your Symptoms</h3>
+                        <div class="symptoms-grid" id="symptomsGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="selected-count">
+                            <span id="selectedCount">0</span> symptoms selected
+                        </div>
+                        <button class="btn btn-primary btn-full btn-lg" id="analyzeBtn" disabled>
+                            <i class="fas fa-search-plus"></i> Analyze Symptoms
+                        </button>
+                    </div>
+
+                    <div class="results-panel">
+                        <div id="resultsPlaceholder" class="results-placeholder">
+                            <i class="fas fa-notes-medical"></i>
+                            <h3>Your Results Will Appear Here</h3>
+                            <p>Select symptoms and click "Analyze Symptoms" to get started.</p>
+                        </div>
+
+                        <!-- Loading Animation -->
+                        <div id="loadingAnimation" class="loading-anim hidden">
+                            <div class="loader-ring">
+                                <div class="loader-sector loader-sector-red"></div>
+                                <div class="loader-sector loader-sector-gray"></div>
+                                <div class="loader-sector loader-sector-dark"></div>
+                            </div>
+                            <p>Analyzing symptoms with AI...</p>
+                        </div>
+
+                        <!-- Results -->
+                        <div id="resultsContainer" class="results-container hidden">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== AI CHATBOT PAGE ==================== -->
+        <section id="chatbotPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-robot"></i> AI Medical Chatbot</h1>
+                    <p>Describe your symptoms and get AI-powered health advice</p>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message bot">
+                            <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+                            <div class="chat-bubble">
+                                <p>Hello! I'm the AI DETECT assistant. Describe your symptoms or ask me any health-related question, and I'll do my best to help.</p>
+                                <span class="chat-time">AI Assistant</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="chat-suggestions" id="chatSuggestions">
+                            <button class="suggestion-chip" data-msg="I have a headache and feel dizzy">Headache &amp; Dizziness</button>
+                            <button class="suggestion-chip" data-msg="I've been coughing and have a sore throat">Cough &amp; Sore Throat</button>
+                            <button class="suggestion-chip" data-msg="I feel nauseous and fatigued">Nausea &amp; Fatigue</button>
+                            <button class="suggestion-chip" data-msg="I have chest pain and shortness of breath">Chest Pain &amp; Breathing</button>
+                            <button class="suggestion-chip" data-msg="I have a fever with body aches and sweating">Fever &amp; Body Aches</button>
+                            <button class="suggestion-chip" data-msg="I have swollen lymph nodes and weight loss">Lymph Nodes &amp; Weight Loss</button>
+                        </div>
+                        <form id="chatForm" class="chat-form">
+                            <input type="text" id="chatInput" placeholder="Describe your symptoms..." autocomplete="off">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== DASHBOARD PAGE ==================== -->
+        <section id="dashboardPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-bar"></i> Health Report Dashboard</h1>
+                    <p>Track your symptom history and health trends</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Summary Cards -->
+                    <div class="dash-card summary-card">
+                        <div class="dash-card-icon red"><i class="fas fa-clipboard-check"></i></div>
+                        <div class="dash-card-info">
+                            <h4 id="totalChecks">0</h4>
+                            <p>Total Checks</p>
+                        </div>
+                    </div>
+                    <div class="dash-card summary-card">
+                        <div class="dash-card-icon gray"><i class="fas fa-thermometer-half"></i></div>
+                        <div class="dash-card-info">
+                            <h4 id="uniqueSymptoms">0</h4>
+                            <p>Unique Symptoms</p>
+                        </div>
+                    </div>
+                    <div class="dash-card summary-card">
+                        <div class="dash-card-icon dark"><i class="fas fa-virus"></i></div>
+                        <div class="dash-card-info">
+                            <h4 id="conditionsFound">0</h4>
+                            <p>Conditions Found</p>
+                        </div>
+                    </div>
+                    <div class="dash-card summary-card">
+                        <div class="dash-card-icon green"><i class="fas fa-calendar-check"></i></div>
+                        <div class="dash-card-info">
+                            <h4 id="lastCheckDate">N/A</h4>
+                            <p>Last Check</p>
+                        </div>
+                    </div>
+
+                    <!-- Symptom Frequency Chart -->
+                    <div class="dash-card chart-card wide">
+                        <h3><i class="fas fa-chart-bar"></i> Symptom Frequency</h3>
+                        <div class="chart-area" id="symptomChart">
+                            <div class="chart-empty" id="chartEmpty">
+                                <i class="fas fa-chart-line"></i>
+                                <p>No data yet. Run a symptom check to see your chart.</p>
+                            </div>
+                            <div class="bar-chart hidden" id="barChart">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History -->
+                    <div class="dash-card history-card wide">
+                        <div class="history-header">
+                            <h3><i class="fas fa-history"></i> Check History</h3>
+                            <button class="btn btn-outline btn-sm" id="clearHistoryBtn">
+                                <i class="fas fa-trash-alt"></i> Clear
+                            </button>
+                        </div>
+                        <div class="history-list" id="historyList">
+                            <div class="history-empty" id="historyEmpty">
+                                <i class="fas fa-inbox"></i>
+                                <p>No history yet. Your symptom checks will appear here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <i class="fas fa-heartbeat"></i> AI <strong>DETECT</strong>
+                    </div>
+                    <p class="footer-disclaimer">AI DETECT provides informational suggestions only and is not a real medical diagnosis. Always consult a healthcare professional.</p>
+                    <p class="footer-copy">&copy; 2026 AI DETECT. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
